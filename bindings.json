@@ -1,0 +1,32 @@
+{
+    "symbols": {},
+    "glue": {
+        "libevdev": {
+            "methods": ["pointer", "fromPointer"]
+        },
+        "libevdev_uinput": {
+            "methods": ["pointer", "fromPointer"]
+        }
+    },
+    "helpers": {
+        "marshal": [
+            "phpev_live",
+            "phpev_i32",
+            "phpev_u32",
+            "phpev_size",
+            "phpev_event_in",
+            "phpev_abs_in",
+            "phpev_slot_event",
+            "phpev_optional_out_int"
+        ],
+        "translate": []
+    },
+    "sites": {
+        "libevdev-null-handle": {
+            "kind": "refusal",
+            "outcome": 1,
+            "probe": "tests/Probes/NullHandleTest.php"
+        }
+    },
+    "typemap": {}
+}

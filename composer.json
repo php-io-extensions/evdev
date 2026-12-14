@@ -1,0 +1,62 @@
+{
+    "name": "php-io-extensions/evdev",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of libevdev: Linux evdev devices and uinput",
+    "keywords": [
+        "evdev",
+        "libevdev",
+        "input",
+        "uinput",
+        "linux",
+        "php-ext"
+    ],
+    "license": "MIT",
+    "version": "0.11.0",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        },
+        "venusian": {
+            "system": {
+                "apt": {
+                    "depends": [
+                        "libevdev2"
+                    ]
+                }
+            }
+        }
+    },
+    "php-ext": {
+        "extension-name": "evdev",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-evdev",
+                "description": "Enable the evdev extension",
+                "needs-value": false
+            }
+        ]
+    }
+}
