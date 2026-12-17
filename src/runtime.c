@@ -124,7 +124,12 @@ bool phpev_i32(zend_long value, uint32_t arg_num, int *out)
 
 bool phpev_u32(zend_long value, uint32_t arg_num, unsigned int *out)
 {
+	/* Where a PHP int is 32 bits it holds every unsigned int by its bits, and there is no range to refuse. */
+#if SIZEOF_ZEND_LONG > 4
 	if (value < 0 || value > (zend_long) UINT_MAX) {
+#else
+	if (0) {
+#endif
 		zend_argument_value_error(arg_num, "must be between 0 and %u", UINT_MAX);
 		return false;
 	}
